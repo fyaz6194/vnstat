@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+# debian/rules for vnstatpro
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# bpftool location varies: prefer a kernel-matched binary under
+# /usr/lib/linux-tools-*, else fall back to PATH.
+BPFTOOL := $(shell if /usr/sbin/bpftool version >/dev/null 2>&1; then echo /usr/sbin/bpftool; \
+             else ls /usr/lib/linux-tools-*/bpftool 2>/dev/null | sort -V | tail -1; fi)
+BPFTOOL := $(if $(BPFTOOL),$(BPFTOOL),bpftool)
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	$(MAKE) bpf BPFTOOL=$(BPFTOOL)
+
+override_dh_auto_install:
+	install -D -m0755 vnstatprod-bpf debian/vnstatpro/usr/sbin/vnstatprod-bpf
+	install -D -m0755 vnstatpro       debian/vnstatpro/usr/bin/vnstatpro
+	install -D -m0644 packaging/vnstatprod-v2.service \
+	        debian/vnstatpro/lib/systemd/system/vnstatprod-v2.service
+
+override_dh_auto_clean:
+	$(MAKE) clean || true
+
+# The collector is a system daemon; enable + start on install.
+override_dh_installsystemd:
+	dh_installsystemd --name=vnstatprod-v2 --no-restart-after-upgrade

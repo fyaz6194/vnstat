@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    purge)
+        # On purge, remove the database directory. Kept on plain remove so
+        # history survives an upgrade or reinstall.
+        rm -rf /var/lib/vnstatpro
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

@@ -1,0 +1,11 @@
+vnstatpro (0.3.3-1) unstable; urgency=medium
+
+  * Initial Debian packaging.
+  * Collector: cgroup_skb + sk_storage CO-RE, decoupled --poll/--flush
+    cadence (20s/60s) for vnStat-grade counter tracking.
+  * Per-program, per-interface accounting with [iface-total] and
+    [kernel] residual rows; closure invariant enforced.
+  * CLI flags mirror vnStat; opens DB read-only for unprivileged queries.
+  * systemd: vnstatprod-v2.service collector.
+
+ -- Fyaz M <l30q2kpms@mozmail.com>  Tue, 26 May 2026 06:30:00 +0000

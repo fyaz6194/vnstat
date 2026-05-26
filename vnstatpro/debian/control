@@ -1,0 +1,36 @@
+Source: vnstatpro
+Section: net
+Priority: optional
+Maintainer: Fyaz M <l30q2kpms@mozmail.com>
+Build-Depends: debhelper-compat (= 13),
+               libsqlite3-dev,
+               libbpf-dev,
+               libelf-dev,
+               zlib1g-dev,
+               clang,
+               llvm,
+               pkg-config
+Standards-Version: 4.6.2
+Homepage: https://github.com/fyaz6194/vnstat
+
+Package: vnstatpro
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}, vnstat
+Recommends: sqlite3
+Description: per-program, per-interface network traffic accounting
+ vnstatpro extends vnStat with per-program AND per-interface byte
+ accounting using eBPF (cgroup_skb + sk_storage, compiled CO-RE). It
+ records wire-byte totals that match vnStat per interface, while also
+ attributing each byte to the owning program (exe + parent exe).
+ .
+ A synthetic [iface-total] row per interface mirrors vnStat exactly, and
+ a [kernel] residual row captures kernel-context traffic (WireGuard,
+ ARP, NDP) so the per-interface accounting always closes:
+ [iface-total] = sum(programs) + [kernel].
+ .
+ Ships a collector daemon (vnstatprod-bpf), a query CLI whose flags
+ mirror vnStat (-5/-h/-d/-m/-y/-t, -p [NAME], -i IFACE), and a systemd
+ service for the collector.
+ .
+ Runtime requirements: Linux kernel >= 5.5 with BTF exposed at
+ /sys/kernel/btf/vmlinux, and cgroup v2 mounted at /sys/fs/cgroup.

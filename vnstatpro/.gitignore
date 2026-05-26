@@ -1,0 +1,12 @@
+*.o
+*.a
+*.so
+*.so.*
+build/
+src/collector/bpf/*.bpf.o
+src/collector/bpf/*.skel.h
+vnstatpro
+vnstatprod
+vnstatpro.db
+*.tmp
+.deps/
