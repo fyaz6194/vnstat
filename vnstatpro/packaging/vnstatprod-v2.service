@@ -1,0 +1,34 @@
+[Unit]
+Description=vnstatpro per-program wire-bytes collector (cgroup_skb + sk_storage)
+Documentation=https://github.com/fyaz6194/vnstat
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/vnstatprod-bpf --db /var/lib/vnstatpro/vnstatpro.db --collect --v2 --poll 20 --flush 60
+Restart=on-failure
+RestartSec=10s
+
+# cgroup_skb attach needs CAP_NET_ADMIN; sk_storage + fentry need CAP_BPF + CAP_PERFMON.
+AmbientCapabilities=CAP_BPF CAP_PERFMON CAP_SYS_RESOURCE CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_BPF CAP_PERFMON CAP_SYS_RESOURCE CAP_NET_ADMIN
+NoNewPrivileges=yes
+
+ProtectSystem=strict
+ReadWritePaths=/var/lib/vnstatpro
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=no
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+LimitMEMLOCK=infinity
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

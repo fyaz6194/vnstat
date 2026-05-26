@@ -1,0 +1,68 @@
+#!/usr/bin/env bpftrace
+/*
+ * sock_bytes.bt - per-process TCP/UDP byte accounting prototype
+ *
+ * Attaches kprobes to tcp_sendmsg / tcp_cleanup_rbuf (recv path) and
+ * udp_sendmsg / udp_recvmsg. Accumulates bytes per (pid, comm) and
+ * emits a CSV-ish dump every FLUSH_SECS seconds suitable for piping
+ * into a userspace ingest script that resolves PIDs to (exe, parent_exe)
+ * and writes into the vnstatpro SQLite schema.
+ *
+ * Usage (needs root / CAP_BPF):
+ *     sudo bpftrace src/collector/bpf/sock_bytes.bt
+ *
+ * Output format (one line per non-zero (pid, comm) per flush):
+ *     FLUSH <unix_ts>
+ *     <pid> <comm> rx <bytes> tx <bytes>
+ *     ...
+ *     END
+ *
+ * See .CLAUDE/vnstatpro_architect.md §7 step 3 for the milestone this
+ * prototype satisfies.
+ *
+ * NOTE: tcp_cleanup_rbuf was the historical attach point for received
+ * bytes (arg2 = copied). On 6.x kernels tcp_recvmsg works too but
+ * accounts only successful copies; cleanup_rbuf catches both paths.
+ */
+
+BEGIN
+{
+    printf("# vnstatpro sock_bytes.bt prototype starting\n");
+    printf("# flushing every 60s, output is parseable by tools/ingest.py\n");
+}
+
+kprobe:tcp_sendmsg
+{
+    @tx[pid, comm] = sum(arg2);
+}
+
+kprobe:tcp_cleanup_rbuf
+{
+    @rx[pid, comm] = sum(arg2);
+}
+
+kprobe:udp_sendmsg
+{
+    @tx[pid, comm] = sum(arg2);
+}
+
+kprobe:udp_recvmsg
+{
+    @rx[pid, comm] = sum(arg2);
+}
+
+interval:s:60
+{
+    printf("FLUSH %u\n", nsecs / 1000000000);
+    print(@rx);
+    print(@tx);
+    printf("END\n");
+    clear(@rx);
+    clear(@tx);
+}
+
+END
+{
+    clear(@rx);
+    clear(@tx);
+}

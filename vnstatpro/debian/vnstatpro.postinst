@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        # Database + (optional) log directories, owned by root since the
+        # collector runs as root for BPF. The CLI opens the DB read-only.
+        mkdir -p /var/lib/vnstatpro
+        chmod 0755 /var/lib/vnstatpro
+
+        # Runtime capability warnings (informational; do not fail install).
+        if [ ! -r /sys/kernel/btf/vmlinux ]; then
+            echo "vnstatpro: WARNING - /sys/kernel/btf/vmlinux not found." >&2
+            echo "  The CO-RE collector needs kernel BTF (Linux >= 5.5 built" >&2
+            echo "  with CONFIG_DEBUG_INFO_BTF). The daemon will fail to load" >&2
+            echo "  the BPF program without it." >&2
+        fi
+        if ! grep -qs cgroup2 /proc/mounts; then
+            echo "vnstatpro: WARNING - cgroup v2 not detected at /sys/fs/cgroup." >&2
+            echo "  cgroup_skb accounting requires unified cgroup v2." >&2
+        fi
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0
