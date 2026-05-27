@@ -1,0 +1,42 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64
+Codename: ./
+Components: main
+Date: Wed, 27 May 2026 07:21:52 +0000
+Label: vnstatpro
+Origin: vnstatpro
+Suite: stable
+MD5Sum:
+ 55498cfb16e09a6ed839bcb663944b66             3070 Packages
+ ea212262512028247b445da4a44283a9             1195 Packages.gz
+ 2481007ec00e65c8c6c1440355488906              144 Release
+SHA1:
+ a3a8c14e87199ab5d012560e966baa49a00821fb             3070 Packages
+ 5199f178d1a56f28177d46bf873150bfeba66903             1195 Packages.gz
+ 322d1f0f5e5d7b67562e65e7586a8b495eecc532              144 Release
+SHA256:
+ 1644e381b554f7404654e509a87b10b03abdf48ccb3aa7ff5cc388e369b0cbc5             3070 Packages
+ 9b534ea24ab7f51a62585633415e549b0db983183c344ad3a6ee66b171072409             1195 Packages.gz
+ d52560618b599c5ae27c0a374c146c055915cf7b1f79efca3b7dea9974904002              144 Release
+SHA512:
+ 3f1d659811e5575efe855a7ac2d4456a2692b05db94f2fdc1997e71769e081bc786e66706f0c5f84f3e49c20214ac185dea9c66a550a9ddd535e3e4c4cb4550b             3070 Packages
+ cbeb78dc4a1b0f94cc1c627e58d0dd5e02757a57ccc27a786f9b5b480a1fd89afb42a3ca2816531fcff074e6d236505755884e0d11d19a48fdf6b43075f168c0             1195 Packages.gz
+ c35f988dd2960cc7fa03707d4e91244bf7e4bdefd4e38cbf37da35434023cecb5c1fe0b6c48f3a5a68abcef7832bc372f68d3c316bffb3e331f029fc31450049              144 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEE4iVC7iiGm8mh7viLIoAG06BImt8FAmoWm5AACgkQIoAG06BI
+mt8eBw/9EuyM2BV9r5f2RT40WrefDLkSDYpz3YXvxub7xGA3VUxqhYMY7QD02jXW
+qlvU9yPleAtpLyl4vDyxH0X3f4dGAH46kQxBgmdoeTE8nKqfakm0+0NgGrV02v93
+cTj4tJQ/cKjIUtFE2pfLFNy4hFGDwJkhjWBOdxx8JgwiQyzjPOYMf7IB6D+TKR5T
+JeGPVySSkYRAZ4GaHgJJVCE+Le2GwcgHhjotrYm1mHsiApG7V+GiiQnIjc19GgWo
+UUPIXSclQDZNpGfW0DA14jpnXu5zZXWOBw/HrYzpEyH0Wmf04lNxzeWsHqlLRiuf
+l6STgrlR7Z6gx11BSIUJgBaI6UJycxga7eqqFcLi9qdHvD/YsHIAsDdQb9/8aUmu
+w+R8IDpSnnartPFydc++05g8EmbXODC/jznwdjjHqQiGzgm4Raf3wN+7OkTs7x0g
+RZ2i2PLNW8KTukUg9uo4nHu5R1g/bCCGA5LwDONB/EdWN0fZMk0t7Xa4AbUVoSvc
+EjFCaMl25nvrekYC6Nh+I9zQHBJDiHSEcYD7TdSy0a5S1cdyEVGB6pe4fjqL4yZB
++3nOg0HJpYzjtxYvFQsmMYiSBQ75bkF804hhcI3scYFoHv3/O1joUvzVv7p3Ae5U
+epHJMm/0sLhkyfqUdnptB4RVifJU/bIiWQBwl+Fz4vfPC17iqcI=
+=xoFb
+-----END PGP SIGNATURE-----
